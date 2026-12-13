@@ -1,0 +1,25 @@
+img = Image("background.png");
+sw = Window.GetWidth();
+sh = Window.GetHeight();
+scale = Math.Max(sw / img.GetWidth(), sh / img.GetHeight());
+scaled = img.Scale(img.GetWidth() * scale, img.GetHeight() * scale);
+
+bg = Sprite(scaled);
+bg.SetPosition((sw - scaled.GetWidth()) / 2, (sh - scaled.GetHeight()) / 2, -100);
+
+label = Sprite();
+
+fun password(prompt, bullets) {
+    text = prompt + " ";
+    for (i = 0; i < bullets; i++) text += "*";
+    label.SetImage(Image.Text(text, 1, 1, 1));
+    label.SetPosition(sw / 2 - label.GetImage().GetWidth() / 2, sh * 0.8, 10);
+    label.SetOpacity(1);
+}
+
+fun normal() {
+    label.SetOpacity(0);
+}
+
+Plymouth.SetDisplayPasswordFunction(password);
+Plymouth.SetDisplayNormalFunction(normal);

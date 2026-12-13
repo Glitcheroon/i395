@@ -1,0 +1,126 @@
+/* Windows XP (Luna) style rofi config
+ * Save as ~/.config/rofi/config.rasi
+ */
+
+configuration {
+    modi: "drun,run";
+    show-icons: true;
+    icon-theme: "Windows-XP";
+    display-drun: "Programs";
+    display-run: "Run";
+    drun-display-format: "{name}";
+    disable-history: false;
+}
+
+* {
+    font: "Tahoma 10";
+    xp-blue: #245EDC;
+    xp-blue-dark: #0C3A99;
+    xp-blue-light: #D3E5FA;
+    xp-select: #316AC5;
+    xp-green: #3C9B3C;
+    background-color: transparent;
+    text-color: #000000;
+}
+
+window {
+    location: south west;
+    anchor: south west;
+    x-offset: 0px;
+    y-offset: -30px;
+    width: 340px;
+    border: 2px;
+    border-color: @xp-blue-dark;
+    background-color: #FFFFFF;
+    children: [ mainbox ];
+}
+
+mainbox {
+    spacing: 0;
+    children: [ header, inputbar, listview, footer ];
+}
+
+/* Blue name banner */
+header {
+    expand: false;
+    padding: 12px 14px;
+    background-color: @xp-blue;
+    children: [ header-text ];
+}
+
+header-text {
+    expand: true;
+    str: "start";
+    font: "Trebuchet MS Bold Italic 14";
+    text-color: #FFFFFF;
+    vertical-align: 0.5;
+}
+
+/* Search box under the banner */
+inputbar {
+    padding: 8px 10px;
+    spacing: 8px;
+    background-color: @xp-blue-light;
+    border: 0 0 1px 0;
+    border-color: #7A96DF;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @xp-blue-dark;
+    font: "Tahoma Bold 10";
+}
+
+entry {
+    text-color: #000000;
+    placeholder: "Search programs...";
+    placeholder-color: #6B7F99;
+}
+
+/* Program list */
+listview {
+    lines: 10;
+    columns: 1;
+    fixed-height: true;
+    scrollbar: false;
+    background-color: #FFFFFF;
+    padding: 4px;
+}
+
+element {
+    padding: 6px 8px;
+    spacing: 8px;
+    text-color: #000000;
+}
+
+element-icon {
+    size: 24px;
+}
+
+element selected {
+    background-color: @xp-select;
+    text-color: #FFFFFF;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color: inherit;
+}
+
+/* Blue bottom strip, decorative */
+footer {
+    expand: false;
+    padding: 8px 14px;
+    background-color: @xp-blue;
+    children: [ footer-text ];
+}
+
+footer-text {
+    expand: true;
+    str: "All Programs";
+    text-color: #FFFFFF;
+    horizontal-align: 1;
+    font: "Tahoma Bold 9";
+}
+
+@theme "W95SM"

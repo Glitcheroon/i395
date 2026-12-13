@@ -1,0 +1,100 @@
+/* Retro Putty: a beveled, square-cornered launcher for rofi */
+
+* {
+    face:   #d8d0bc;
+    paper:  #f6f1e4;
+    light:  #fffaf0;
+    shade:  #857a64;
+    edge:   #332e25;
+    ink:    #211e18;
+    accent: #2f5d50;
+
+    font:             "Sans 11";
+    background-color: transparent;
+    text-color:       @ink;
+}
+
+/* Outer bevel: dark right/bottom here, light top/left on mainbox */
+window {
+    location:         south west;
+    anchor:           south west;
+    x-offset:         4px;
+    y-offset:         -32px;   /* clearance for a bottom panel */
+    width:            320px;
+    background-color: @face;
+    border:           0px 2px 2px 0px;
+    border-color:     @edge;
+    border-radius:    0px;
+}
+
+mainbox {
+    padding:      4px;
+    spacing:      6px;
+    border:       2px 0px 0px 2px;
+    border-color: @light;
+    children:     [ box-title, inputbar, listview ];
+}
+
+box-title {
+    expand:           false;
+    orientation:      horizontal;
+    padding:          4px 8px;
+    background-color: @accent;
+    children:         [ textbox-title ];
+}
+
+textbox-title {
+    content:    "Launcher";
+    font:       "Sans Bold 11";
+    text-color: @light;
+}
+
+/* Sunken search field */
+inputbar {
+    children:     [ box-field ];
+    border:       2px 0px 0px 2px;
+    border-color: @shade;
+}
+
+box-field {
+    orientation:      horizontal;
+    children:         [ entry ];
+    padding:          4px 6px;
+    background-color: @paper;
+    border:           0px 2px 2px 0px;
+    border-color:     @light;
+}
+
+entry {
+    placeholder:       "Type to search";
+    placeholder-color: @shade;
+}
+
+listview {
+    lines:        8;
+    columns:      1;
+    fixed-height: true;
+    scrollbar:    false;
+    spacing:      2px;
+}
+
+element {
+    padding: 5px 8px;
+    spacing: 10px;
+}
+
+element selected.normal,
+element selected.active,
+element selected.urgent {
+    background-color: @accent;
+    text-color:       @light;
+}
+
+element-icon {
+    size: 24px;
+}
+
+element-text {
+    text-color:     inherit;
+    vertical-align: 0.5;
+}

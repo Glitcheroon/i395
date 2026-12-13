@@ -1,0 +1,67 @@
+* {
+    background-color: transparent;
+    text-color:       #000000;
+}
+
+window {
+    background-color: #245DDA;
+    background-image: linear-gradient(to bottom, #0997FF, #003DD9);
+    location:     south west;
+    anchor:       south west;
+    x-offset:     0px;
+    y-offset:     -30px;
+    width:        420px;
+    border-radius: 9px 9px 0px 0px;
+
+    /* changed: the flat 4px border is gone. This padding is now the "border",
+       and since it's inside the window, it shows the gradient. */
+    border:       0px;
+    padding:      4px 4px 0px 4px;   /* top right bottom left */
+}
+element {
+    padding: 12px 12px;
+    spacing: 10px;
+    border: 0px 0px 1px 0px;
+    border-color: #d1d1d1;
+}
+element-icon {
+    size:              23px;
+}
+element-text {
+    vertical-align:    0.5;
+    text-color:        inherit;
+}
+element normal.normal,
+element alternate.normal {
+    background-color:  transparent;
+    text-color:        #000000;
+}
+element selected.normal {
+    background-color:  #d1d1d1;
+    text-color:        #000000;
+}
+listview {
+    background-color: #ffffff;
+    lines: 7;
+    columns: 1;
+    fixed-height: true;
+    spacing: 0px;
+    scrollbar: false;
+    margin: 60px 0px 0px 0px;
+}
+mainbox {
+    orientation: vertical;
+    children:    [ listview, inputbar ];
+}
+inputbar {
+    padding:           0px 0px;
+    background-color:  #1a1a24;
+    background-image: linear-gradient(to bottom, #0997FF, #003DD9);
+    margin: 0px 0px 30px 0px;
+    children:          [ entry ];
+}
+entry {
+    padding:           4px 8px;
+    background-color:  #ffffff;
+    text-color:        #000000;
+}

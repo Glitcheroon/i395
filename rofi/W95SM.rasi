@@ -1,0 +1,102 @@
+/* base.rasi: grey theme, bottom-left corner */
+
+configuration {
+    show-icons: true;
+}
+
+/* Palette and defaults: change colors here */
+* {
+    bg:        #c0c0c0;
+    fg:        #000000;
+    field:     #ffffff;
+    border:    #808080;
+    sel-bg:    #000080;
+    sel-fg:    #ffffff;
+
+    font:             "W95FA 11";
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+window {
+    location:         south west;   /* where on the screen */
+    anchor:           south west;   /* which corner of the window sits there */
+    x-offset:         0px;
+    y-offset:         -38px;          /* e.g. -30px to clear a bottom panel */
+    width:            270px;
+    height: 400;
+    background-color: @bg;
+    border:       0px 2px 2px 0px;
+    border-color: #000000;
+}
+
+mainbox {
+    orientation: horizontal;
+    children:    [ stripe, content ];
+    spacing:     6px;
+    padding:     3px;
+    border:       2px 0px 0px 2px;
+    border-color: #ffffff;
+}
+
+/* the vertical bar */
+stripe {
+    expand:           false;
+    width:            28px;
+    background-color: #808080;
+}
+
+content {
+    orientation: vertical;
+    children:    [ listview, inputbar ];   /* search bar at the bottom */
+    spacing:     6px;
+    padding:     3px;
+}
+
+inputbar {
+    children:         [ prompt, entry ];
+    spacing:          8px;
+    padding:          4px 6px;
+    background-color: @field;
+    border:           1px;
+    border-color:     @border;
+}
+
+entry {
+    placeholder:       "Search...";
+    placeholder-color: @border;
+}
+
+listview {
+    lines:        10;
+    columns:      1;
+    fixed-height: true;
+    scrollbar:    false;
+}
+
+element {
+    padding: 4px 6px;
+    spacing: 8px;
+}
+
+element normal.urgent, element alternate.urgent {
+    text-color: #800000;
+}
+
+element normal.active, element alternate.active {
+    text-color: @sel-bg;
+}
+
+element selected.normal, element selected.urgent, element selected.active {
+    background-color: @sel-bg;
+    text-color:       @sel-fg;
+}
+
+element-icon {
+    size: 20px;
+}
+
+element-text {
+    text-color:     inherit;
+    vertical-align: 0.5;
+}

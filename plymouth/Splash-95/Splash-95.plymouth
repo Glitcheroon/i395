@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Splash-95
+Description=Splash-95 boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/Splash-95
+ScriptFile=/usr/share/plymouth/themes/Splash-95/Splash-95.script
