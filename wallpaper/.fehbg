@@ -1,2 +1,2 @@
 #!/bin/sh
-feh --no-fehbg --bg-fill '/home/glitcheroon/Downloads/win95bg.png' 
+feh --no-fehbg --bg-fill '~/Pictures/win95bg.png' 
