@@ -11,7 +11,6 @@ A decently accurate Windows 95 theme for i3 Window Manager.
 
 ## Miscellaneous
 - Icons: Chicago95
-- Dolphin theme: Chicago95
 
 ## Installation
 Back up your existing configs first!!!
