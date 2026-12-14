@@ -1,6 +1,15 @@
-img = Image("background.png");
 sw = Window.GetWidth();
 sh = Window.GetHeight();
+ratio = sw / sh;
+
+if (ratio < 1.47)
+    file = "background-4x3.png";
+else if (ratio > 1.69)
+    file = "background-16x9.png";
+else
+    file = "background-16x10.png";
+
+img = Image(file);
 scale = Math.Max(sw / img.GetWidth(), sh / img.GetHeight());
 scaled = img.Scale(img.GetWidth() * scale, img.GetHeight() * scale);
 
