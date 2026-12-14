@@ -32,3 +32,20 @@ fun normal() {
 
 Plymouth.SetDisplayPasswordFunction(password);
 Plymouth.SetDisplayNormalFunction(normal);
+
+bar_h = Math.Int(sh / 40);
+bar_img = Image("loadingbar.png").Scale(sw, bar_h);
+
+bar1 = Sprite(bar_img);
+bar2 = Sprite(bar_img);
+offset = 0;
+
+fun refresh() {
+    global.offset -= sw / 100;    # speed
+    if (global.offset <= -sw) global.offset += sw;
+
+    bar1.SetPosition(global.offset, sh - bar_h, 5);
+    bar2.SetPosition(global.offset + sw, sh - bar_h, 5);
+}
+
+Plymouth.SetRefreshFunction(refresh);
