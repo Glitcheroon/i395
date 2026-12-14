@@ -31,6 +31,7 @@ For SDDM, create `/etc/sddm.conf.d/theme.conf` (and the folder, if needed) conta
 [Theme]
 Current=win95-logon
 ```
+For wallpaper, move `~/i395/wallpaper/win95bg.png` to your desired location (ideally ~/Pictures/Wallpapers/) then run `feh --bg-fill ~/Pictures/Wallpapers/win95bg.png`
 
 ## Desktop
 ![Desktop with tint2 taskbar and start menu](screenshots/Start-Menu.png)
